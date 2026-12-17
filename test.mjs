@@ -52,4 +52,6 @@ const html=readFileSync('dist/index.html','utf8')
 assert.ok(!html.includes('/*INLINE_SCRIPT*/')&&!html.includes('/*INLINE_STYLES*/'))
 assert.ok(!html.includes('/Users/')&&!html.includes('appgprj_'))
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({settings,week,pairs,summary}))
-
+assert.ok(html.includes('Copyright (c) 2026 Matthew Hutchings'))
+assert.ok(html.includes('View source on GitHub'))
+assert.deepEqual(readFileSync('samples/market.jpg'),readFileSync('dist/market.jpg'))

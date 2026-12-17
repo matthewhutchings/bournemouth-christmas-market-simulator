@@ -179,3 +179,8 @@ body.large{grid-template-rows:minmax(0,1fr) 116px}
 #selected:empty{display:none}
 #pairResult:not(:empty){padding:12px;background:#213745;border-radius:8px;color:#d9edef;font-size:14px;line-height:1.5}
 #pairResult strong{color:var(--mint)}
+.sourceLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;font-size:14px;font-weight:570;color:#d2dde7;text-decoration:none}
+.sourceLink:hover{color:var(--mint)}
+@media(max-width:750px){.sourceLink span{display:none}.sourceLink{width:32px}.headerRight{gap:6px}}
+@media(max-width:370px){.brand>svg{display:none}.headerRight{gap:1px}}
+@media(max-width:332px){h1{font-size:14px}.miniCaption{display:none}}

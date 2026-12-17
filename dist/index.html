@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Bournemouth Christmas Market · Crowd simulator</title>
+<meta name="description" content="Explore the Square and Lower Gardens in 3D. Change the crowd, narrow an aisle and compare simulated delays across a week in Bournemouth.">
+<meta property="og:title" content="Bournemouth Christmas Market · 3D crowd simulator">
+<meta property="og:description" content="Try an open-source model of the Square and Lower Gardens. See what happens when shoppers stop and two-way foot traffic meets a queue.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bournemouth-winter-flow-26.matthewhutchings1.chatgpt.site/">
+<meta property="og:image" content="https://bournemouth-winter-flow-26.matthewhutchings1.chatgpt.site/market.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Simulated walkers approaching the Christmas market arch in Bournemouth Square">
+<meta name="twitter:card" content="summary_large_image">
 <style>*{box-sizing:border-box}
 :root{--bg:#101921;--navy:#131e28;--float:#12202eee;--line:#2c3b47;--mint:#65e4cd;--muted:#a3b4c5;--amber:#ffca75;--red:#ff8273;--text:#f3f6fa;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text);background:var(--bg);font-size:16px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 body{margin:0;height:100dvh;display:grid;grid-template-rows:68px minmax(0,1fr) 123px;overflow:hidden}
@@ -186,12 +196,17 @@ body.large{grid-template-rows:minmax(0,1fr) 116px}
 #selected:empty{display:none}
 #pairResult:not(:empty){padding:12px;background:#213745;border-radius:8px;color:#d9edef;font-size:14px;line-height:1.5}
 #pairResult strong{color:var(--mint)}
+.sourceLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;font-size:14px;font-weight:570;color:#d2dde7;text-decoration:none}
+.sourceLink:hover{color:var(--mint)}
+@media(max-width:750px){.sourceLink span{display:none}.sourceLink{width:32px}.headerRight{gap:6px}}
+@media(max-width:370px){.brand>svg{display:none}.headerRight{gap:1px}}
+@media(max-width:332px){h1{font-size:14px}.miniCaption{display:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><svg viewBox="0 0 40 40" width="38" height="38"><g id="flake" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35"><path id="spoke" d="M20 20V2m-5 5 5 5 5-5"/><use href="#spoke" transform="rotate(60 20 20)"/><use href="#spoke" transform="rotate(120 20 20)"/><use href="#spoke" transform="rotate(180 20 20)"/><use href="#spoke" transform="rotate(240 20 20)"/><use href="#spoke" transform="rotate(300 20 20)"/></g></svg><div><h1>Bournemouth <span>Christmas Market</span></h1><div class="sub">Crowd flow simulator<span class="miniCaption"> · Scenario model</span></div></div></div>
-  <div class="headerRight"><span id="assumption"><span class="dot"></span>Scenario model</span><button class="line" id="help" data-icon="info">Model guide</button></div>
+  <div class="headerRight"><span id="assumption"><span class="dot"></span>Scenario model</span><a class="sourceLink" href="https://github.com/matthewhutchings/bournemouth-christmas-market-simulator" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub" title="View source on GitHub"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6 1.5 12 7 18M17 6l5.5 6-5.5 6M14 3l-4 18"/></svg><span>GitHub</span></a><button class="line" id="help" data-icon="info">Model guide</button></div>
 </header>
 <main>
 <section class="arena" aria-label="Interactive Christmas market">
@@ -294,6 +309,8 @@ body.large{grid-template-rows:minmax(0,1fr) 116px}
     <p>Landmarks and stall bands use the <a href="https://www.christmasinbournemouth.co.uk/gallery">organiser’s gallery</a>, including <a id="aerial">a 2025 aerial</a>, <a href="https://www.visitbournemouth.com/news/photos-from-christmas-in-bournemouth-2026-festive-market-sparkling-lights-and-open-air-ice-skating">2026 photographs</a> and council planning records for the <a href="https://planning.bcpcouncil.gov.uk/Planning/Display/P/26/02985/FUL">market</a> and <a href="https://planning.bcpcouncil.gov.uk/Planning/Display/P/26/04118/FUL">Gardens</a>. Buildings, stalls and queues are approximate. The paths are a simplified network. Not every entrance, kerb or alternative route is modelled.</p>
     <p>The sample week uses the organiser’s <a href="https://www.christmasinbournemouth.co.uk/carols-choirs">stage programme</a>, <a href="https://www.christmasinbournemouth.co.uk/snow-in-bournemouth">snow times</a>, <a href="https://www.christmasinbournemouth.co.uk/christmas-characters">characters</a> and <a href="https://www.christmasinbournemouth.co.uk/faqs">opening information</a>. Route choices stay fixed for the duration of each trip. New visitors replace departures. Demand and event effects are hypothetical. The model has no route choice in response to congestion, group cohesion, weather or vehicle signal timings.</p>
     <p>To calibrate it, measure clear widths, obstructions and queue lengths, then compare entrance counts by direction, walking speeds and dwell times at different hours and days. Check results against a separate busy period. See the HSE guides on <a href="https://www.hse.gov.uk/event-safety/crowd-management-ASSESS.htm">assessing</a> and <a href="https://www.hse.gov.uk/event-safety/crowd-management-monitoring.htm">monitoring crowds</a>.</p>
+    <h3>Open source</h3>
+    <p>Matthew Hutchings released this independent Fewzen simulator under the MIT licence. <a href="https://github.com/matthewhutchings/bournemouth-christmas-market-simulator">Read the source, run the tests or suggest a correction</a>. The <a href="https://github.com/matthewhutchings/bournemouth-christmas-market-simulator/blob/main/DATA.md">data and visual credits</a> explain the separate terms for the map, terrain and third-party material.</p>
     <h3>Map credits</h3>
     <p>Street geometry © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under ODbL, 17 December 2026. Elevations from the <a href="https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc">Environment Agency 1 m LiDAR DTM</a>, resampled every 2 m. Heights in metres above Ordnance Datum. The seafront deck is approximated at 4.9 m where bare-earth returns fall below it. Environment Agency copyright and/or database right 2022. All rights reserved. <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
     <p><button class="line" id="geodata">Download mapped geometry</button></p>
@@ -4143,6 +4160,29 @@ void main() {
 `),"text/csv;charset=utf-8")};new ResizeObserver(()=>qe=!0).observe(Oe);new ResizeObserver(()=>qe=!0).observe(zs);var Nh=0,Gh=-1e9,Oh=-1e9,Yh=-1e9;function aC(n){let A=Ae((n-Nh)/1e3,0,.22);if(Nh=n,vt.size){let t=A*(vA.mode==="walk"?2.7:vA.dist*.45);sl((vt.has("w")-vt.has("s"))*t,(vt.has("d")-vt.has("a"))*t)}if(Pi&&!Xs&&!CA("guide").open){Ws+=A*+CA("rate").value;let t=0;for(;Ws>=.2&&t++<25;){Ws-=.2;let i=Math.floor(Ge*60+1e-5);for(let s of ge.agents)s.px=s.x,s.py=s.y,s.pz=s.z,s.pa=s.angle;if(ge.step(.2),Ge+=.2/3600,ge.t=Ge,Ge>=23-1e-6){nn((ot+1)%7,10);break}i!==Math.floor(Ge*60+1e-5)&&($h(),ge.env=ei(ot,Ge+1e-6),ge.target=Math.min(ti,xa(ot,Ge,VA)))}}let e=qe||vt.size>0||xn.size>0;(e||Pi&&n-Yh>30)&&(vA.frac=Ae(Ws/.2,0,1),(en||wa).render(ge,vA),(e||n-Gh>300)&&(Xh.render(ge,vA),e&&(vp(),yp()),Gh=n),Yh=n,qe=!1),n-Oh>480&&(sn(),Oh=n),requestAnimationFrame(aC)}function Wh(){CA("view").hidden=!0,CA("overhead").hidden=!1,en=null,wa=tl(CA("overhead")),je("[data-mode]").forEach(n=>{n.disabled=n.dataset.mode!=="plan"}),pa("plan"),tn("WebGL is unavailable. Plan view is running with the same simulation.",15e3)}function bp(){sC(),nn();try{en=Jh(Oe),en.render(ge,vA)}catch(n){console.error(n),Wh()}CA("loading").hidden=!0,en&&window.innerWidth>750&&tn("Drag to orbit \xB7 Right-drag to pan \xB7 Scroll to zoom",3500),CA("view").addEventListener("webglcontextlost",Wh),requestAnimationFrame(aC)}requestAnimationFrame(()=>requestAnimationFrame(bp));})();
 </script>
 <!--
+MIT License
+
+Copyright (c) 2026 Matthew Hutchings
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
 The MIT License
 
 Copyright © 2010-2025 three.js authors
