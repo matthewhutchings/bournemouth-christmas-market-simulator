@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Bournemouth Christmas Market · Crowd simulator</title>
+<style>/*INLINE_STYLES*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" width="38" height="38"><g id="flake" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35"><path id="spoke" d="M20 20V2m-5 5 5 5 5-5"/><use href="#spoke" transform="rotate(60 20 20)"/><use href="#spoke" transform="rotate(120 20 20)"/><use href="#spoke" transform="rotate(180 20 20)"/><use href="#spoke" transform="rotate(240 20 20)"/><use href="#spoke" transform="rotate(300 20 20)"/></g></svg><div><h1>Bournemouth <span>Christmas Market</span></h1><div class="sub">Crowd flow simulator<span class="miniCaption"> · Scenario model</span></div></div></div>
+  <div class="headerRight"><span id="assumption"><span class="dot"></span>Scenario model</span><button class="line" id="help" data-icon="info">Model guide</button></div>
+</header>
+<main>
+<section class="arena" aria-label="Interactive Christmas market">
+  <div id="canvasFrame">
+    <canvas id="view" tabindex="0" aria-label="3D model. Drag to turn, use W A S D to move, and scroll to zoom."></canvas><canvas id="overhead" hidden></canvas>
+    <div id="tags"></div>
+    <div id="loading"><div class="spin"></div>Building Bournemouth…</div>
+  </div>
+  <div class="toolbar">
+    <div id="modes" class="float" aria-label="View">
+      <button data-mode="orbit" data-icon="box" class="active">Orbit</button>
+      <button data-mode="walk" data-icon="person">Walk</button>
+      <button data-mode="plan" data-icon="map">Plan</button>
+    </div>
+    <button id="heat" data-icon="heat" aria-pressed="false" class="float" title="Highlight walkers forced to slow down">Delays</button>
+  </div>
+  <div class="float tools">
+    <button id="home" title="Return to the Square" aria-label="Return to the Square" data-icon="home"></button>
+    <button id="plus" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button>
+    <button id="minus" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button>
+    <button id="labels" title="Show or hide labels" aria-label="Show or hide labels" aria-pressed="true" data-icon="pin"></button>
+    <button id="expand" title="Expand view" aria-label="Expand view" data-icon="expand"></button>
+  </div>
+  <div class="float mini" id="mini">
+    <canvas id="minimap" tabindex="0" role="img" aria-label="Click to jump to a place. The white arrow shows your position and heading."></canvas>
+    <button id="miniSize" data-icon="resize" aria-label="Resize mini-map" title="Resize mini-map"></button>
+  </div>
+  <div id="readout" class="float"><span id="place"></span><span id="elev"></span></div>
+  <div id="hint" class="float"></div>
+  <div id="pad" hidden><button data-move="w">W</button><button data-move="a">A</button><button data-move="s">S</button><button data-move="d">D</button></div>
+</section>
+<aside id="panel">
+  <nav aria-label="Analysis"><button class="active" data-tab="flow">Flow</button><button data-tab="scenario">Scenario</button><button data-tab="week">Week</button></nav>
+  <div class="pane" id="flow">
+    <div class="metrics">
+      <div><span>People on site</span><strong id="total">—</strong></div>
+      <div><span>Slowed in transit</span><strong id="slowed">—</strong></div>
+    </div>
+    <div id="split"><i></i><i></i><i></i></div>
+    <div id="splitKey"><span>Moving <b></b></span><span>Slowed <b></b></span><span>Stopped <b></b></span></div>
+    <div class="detail" id="activity"></div>
+    <div id="selected"></div>
+    <div class="rule"></div>
+    <h2>Potential bottlenecks</h2>
+    <p class="detail">Share of passers below half speed. Select a location to explore it.</p>
+    <div id="rank"></div>
+    <button class="line full" id="allZones">Show all 11 locations</button>
+  </div>
+  <div class="pane" id="scenario" hidden>
+    <div class="row"><h2>Scenario</h2><button id="reset" data-icon="reset">Reset</button></div>
+    <p class="detail">Adjust assumptions for the scene and week. Changing an input restarts the sample.</p>
+    <div class="presets"><button id="quiet">Quieter</button><button id="busy">Rush</button><button id="family">Families</button></div>
+    <div id="sliders"></div>
+    <div class="row toggle"><label for="slope">Include hills in walking speed</label><input type="checkbox" id="slope" checked></div>
+    <div class="rule"></div>
+    <h3>Aisle obstruction</h3>
+    <label class="detail" for="barrier">Choose one location to narrow</label>
+    <select id="barrier"></select>
+    <div id="loss"></div>
+    <div class="detail" id="widthReadout"></div>
+  </div>
+  <div class="pane" id="week" hidden>
+    <div class="row"><h2>Week comparison</h2><button id="rerun" data-icon="reset">Resample</button></div>
+    <p class="detail">14–20 December 2026 · UK time</p>
+    <label for="area" class="detail">Share of passers slowed by location</label>
+    <select id="area"></select>
+    <div id="progress" class="detail" role="status">Sampling the week…</div>
+    <div id="grid" aria-label="Select an hourly sample to replay it"></div>
+    <div class="row legend"><span>0–16%</span><span>17–32%</span><span>33–49%</span><span>50%+</span></div>
+    <p class="detail">Choose a cell to replay its opening sample. Colours show delay, with no safety thresholds.</p>
+    <div id="peak"></div>
+    <button id="csv" disabled class="line full" data-icon="save">Export week CSV</button>
+  </div>
+</aside>
+</main>
+<footer>
+  <div class="when"><div id="clock">17:00</div><div id="event"></div></div>
+  <div class="transport">
+    <button aria-label="Restart sample" title="Restart sample" id="restart" data-icon="reset"></button>
+    <button aria-label="Pause" title="Pause" id="play" data-icon="pause"></button>
+    <select id="rate" aria-label="Simulation speed"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option></select>
+  </div>
+  <div class="timeline"><div id="days"></div><div><input aria-label="Time, in minutes from midnight" id="time" type="range" min="600" max="1379" step="1" value="1020"><div id="hours"></div></div></div>
+</footer>
+<dialog id="guide">
+  <div class="row"><h2>Using the simulator</h2><button id="close" data-icon="close" aria-label="Close"></button></div>
+  <article>
+    <p>Explore how a change in visitor numbers, shopping behaviour or usable space might affect the Square and Lower Gardens. This is an illustrative model. It has no live visitor feed or validated capacity limits. Keep it separate from event safety and evacuation decisions.</p>
+    <h3>Move around</h3>
+    <p>Drag to turn the camera. Right-drag or Shift-drag to pan, and scroll or pinch to zoom. In Plan, drag to pan. Walk follows the paths at eye level. Use the arrow keys, W A S D or the on-screen pad. The mini-map faces north. Its coloured lines show where more passers are slowed, from teal at 0–16% through amber and orange to red at 50% or above. Its white pointer marks your focus in Orbit and Plan, or your position in Walk. Select any part of the route to jump there.</p>
+    <p>Choose a day, scrub the clock or try the Saturday rush. Play advances simulated seconds at the selected rate, subject to device performance. The clock rolls on to the next day at 23:00. Changing the day, time or scenario starts a fresh sample.</p>
+    <h3>How to read delays</h3>
+    <p>Passers are slowed when their forward speed drops below half their own slope-adjusted free speed. A person browsing, queueing or watching a show counts as stopped. Flow ranks locations using roughly nine seconds of recent moving traffic. The Delays overlay marks individual forced slowdowns in amber, turning red after two seconds.</p>
+    <p>The Week tab runs 91 independent starts at hourly intervals, each with 10 seconds of settling and 30 seconds of measurement. Each cell gives the fraction of passing person-time spent slowed during that sample. It does not average an entire hour. A dash means no passing sample. Low counts and random starting positions can shift the ranking. Resample changes the seed. The CSV includes assumptions, counts, shares and widths.</p>
+    <p>Select a bottleneck in Flow and choose Compare open and narrowed to run the same minute five times at each width. Every pair starts with the same seed. The result averages the 30-second local delay percentages and leaves the displayed crowd unchanged. Set the obstruction size under Scenario. When there is too little passing traffic, comparisons are unstable.</p>
+    <h3>What drives movement</h3>
+    <p>The starting population follows an assumed morning-to-evening curve, with higher weekend demand. Individuals take weighted routes, with a share travelling the reverse direction. Increase Gardens route weighting to shift trips towards the bridges and pier while keeping the total demand the same. Wider footprints represent pushchairs and cycles being led through the market. Scooters move at walking pace. Agents look ahead, steer sideways and yield. Persistent deadlocks allow a slow squeeze past others, so bodies can occasionally overlap. A person pushing a buggy counts as one agent. The model counts walkers outside attractions. It excludes skaters and visitors inside buildings.</p>
+    <p>People stop near attractions, food queues advance in order, and audiences can form at the stage. The browse setting gives a base chance per eligible section. The wait setting scales visit lengths. Stall activity is reduced outside assumed shopping hours of 11:00–20:00 and food hours of 11:00–22:00. Events increase demand and pauses. Snow is assumed to last 15 minutes. The model refreshes the programme as the clock moves. Existing stops finish normally.</p>
+    <h3>Source material and limitations</h3>
+    <p>Landmarks and stall bands use the <a href="https://www.christmasinbournemouth.co.uk/gallery">organiser’s gallery</a>, including <a id="aerial">a 2025 aerial</a>, <a href="https://www.visitbournemouth.com/news/photos-from-christmas-in-bournemouth-2026-festive-market-sparkling-lights-and-open-air-ice-skating">2026 photographs</a> and council planning records for the <a href="https://planning.bcpcouncil.gov.uk/Planning/Display/P/26/02985/FUL">market</a> and <a href="https://planning.bcpcouncil.gov.uk/Planning/Display/P/26/04118/FUL">Gardens</a>. Buildings, stalls and queues are approximate. The paths are a simplified network. Not every entrance, kerb or alternative route is modelled.</p>
+    <p>The sample week uses the organiser’s <a href="https://www.christmasinbournemouth.co.uk/carols-choirs">stage programme</a>, <a href="https://www.christmasinbournemouth.co.uk/snow-in-bournemouth">snow times</a>, <a href="https://www.christmasinbournemouth.co.uk/christmas-characters">characters</a> and <a href="https://www.christmasinbournemouth.co.uk/faqs">opening information</a>. Route choices stay fixed for the duration of each trip. New visitors replace departures. Demand and event effects are hypothetical. The model has no route choice in response to congestion, group cohesion, weather or vehicle signal timings.</p>
+    <p>To calibrate it, measure clear widths, obstructions and queue lengths, then compare entrance counts by direction, walking speeds and dwell times at different hours and days. Check results against a separate busy period. See the HSE guides on <a href="https://www.hse.gov.uk/event-safety/crowd-management-ASSESS.htm">assessing</a> and <a href="https://www.hse.gov.uk/event-safety/crowd-management-monitoring.htm">monitoring crowds</a>.</p>
+    <h3>Map credits</h3>
+    <p>Street geometry © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under ODbL, 17 December 2026. Elevations from the <a href="https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc">Environment Agency 1 m LiDAR DTM</a>, resampled every 2 m. Heights in metres above Ordnance Datum. The seafront deck is approximated at 4.9 m where bare-earth returns fall below it. Environment Agency copyright and/or database right 2022. All rights reserved. <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+    <p><button class="line" id="geodata">Download mapped geometry</button></p>
+  </article>
+</dialog>
+<script>/*INLINE_SCRIPT*/</script>
+</body></html>

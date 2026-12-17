@@ -1,0 +1,22 @@
+{
+  "name": "bournemouth-christmas-market-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matthewhutchings/bournemouth-christmas-market-simulator.git"
+  },
+  "homepage": "https://bournemouth-winter-flow-26.matthewhutchings1.chatgpt.site"
+}
